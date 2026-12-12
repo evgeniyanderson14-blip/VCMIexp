@@ -1,0 +1,762 @@
+diff --git a/config/gameConfig.json b/config/gameConfig.json
+index 015722e..0208bf9 100644
+--- a/config/gameConfig.json
++++ b/config/gameConfig.json
+@@ -516,6 +516,8 @@
+ 			"startingStackChances": [ 100, 88, 25],
+ 			// number of artifacts that can fit in a backpack. -1 is unlimited.
+ 			"backpackSize"		: -1,
++			// percentage increase of the experience gap required for each next hero level
++			"experienceGrowthPercent" : 20,
+ 			// if heroes are invitable in tavern
+ 			"tavernInvite"            : false,
+ 			// minimal primary skills for heroes
+diff --git a/config/objects/creatureBanks.json b/config/objects/creatureBanks.json
+index dfedf53..fd38200 100644
+--- a/config/objects/creatureBanks.json
++++ b/config/objects/creatureBanks.json
+@@ -113,7 +113,77 @@
+ 							"gems" : 10
+ 						}
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 10,
++								"type": "cyclop"
++							},
++							{
++								"amount": 10,
++								"type": "cyclop"
++							},
++							{
++								"amount": 10,
++								"type": "cyclop",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 10,
++								"type": "cyclop"
++							},
++							{
++								"amount": 10,
++								"type": "cyclop"
++							}
++						],
++						"resources": {
++							"wood": 10,
++							"mercury": 10,
++							"ore": 10,
++							"sulfur": 10,
++							"crystal": 10,
++							"gems": 10
++						},
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 10,
++								"type": "cyclop"
++							},
++							{
++								"amount": 10,
++								"type": "cyclop"
++							},
++							{
++								"amount": 10,
++								"type": "cyclop",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 10,
++								"type": "cyclop"
++							},
++							{
++								"amount": 10,
++								"type": "cyclop"
++							}
++						],
++						"resources": {
++							"wood": 10,
++							"mercury": 10,
++							"ore": 10,
++							"sulfur": 10,
++							"crystal": 10,
++							"gems": 10
++						},
++						"minDay": 196
++					}]
+ 			},
+ 			"dwarvenTreasury" : {
+ 				"index" : 1,
+@@ -200,7 +270,69 @@
+ 							"gold" : 7500
+ 						}
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 30,
++								"type": "dwarf"
++							},
++							{
++								"amount": 30,
++								"type": "dwarf"
++							},
++							{
++								"amount": 30,
++								"type": "dwarf",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 30,
++								"type": "dwarf"
++							},
++							{
++								"amount": 30,
++								"type": "dwarf"
++							}
++						],
++						"resources": {
++							"crystal": 10,
++							"gold": 7500
++						},
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 30,
++								"type": "dwarf"
++							},
++							{
++								"amount": 30,
++								"type": "dwarf"
++							},
++							{
++								"amount": 30,
++								"type": "dwarf",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 30,
++								"type": "dwarf"
++							},
++							{
++								"amount": 30,
++								"type": "dwarf"
++							}
++						],
++						"resources": {
++							"crystal": 10,
++							"gold": 7500
++						},
++						"minDay": 196
++					}]
+ 			},
+ 			"griffinConservatory" : {
+ 				"index" : 2,
+@@ -271,7 +403,73 @@
+ 						],
+ 						"creatures" : [ { "amount" : 4, "type" : "angel" } ]
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 40,
++								"type": "griffin"
++							},
++							{
++								"amount": 40,
++								"type": "griffin"
++							},
++							{
++								"amount": 40,
++								"type": "griffin",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 40,
++								"type": "griffin"
++							},
++							{
++								"amount": 40,
++								"type": "griffin"
++							}
++						],
++						"creatures": [
++							{
++								"amount": 4,
++								"type": "angel"
++							}
++						],
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 40,
++								"type": "griffin"
++							},
++							{
++								"amount": 40,
++								"type": "griffin"
++							},
++							{
++								"amount": 40,
++								"type": "griffin",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 40,
++								"type": "griffin"
++							},
++							{
++								"amount": 40,
++								"type": "griffin"
++							}
++						],
++						"creatures": [
++							{
++								"amount": 4,
++								"type": "angel"
++							}
++						],
++						"minDay": 196
++					}]
+ 			},
+ 			"impCache" :  {
+ 				"compatibilityIdentifiers" : [ "inpCache" ],
+@@ -358,7 +556,69 @@
+ 							"gold" : 3000
+ 						}
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 60,
++								"type": "imp"
++							},
++							{
++								"amount": 60,
++								"type": "imp"
++							},
++							{
++								"amount": 60,
++								"type": "imp",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 60,
++								"type": "imp"
++							},
++							{
++								"amount": 60,
++								"type": "imp"
++							}
++						],
++						"resources": {
++							"mercury": 6,
++							"gold": 3000
++						},
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 60,
++								"type": "imp"
++							},
++							{
++								"amount": 60,
++								"type": "imp"
++							},
++							{
++								"amount": 60,
++								"type": "imp",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 60,
++								"type": "imp"
++							},
++							{
++								"amount": 60,
++								"type": "imp"
++							}
++						],
++						"resources": {
++							"mercury": 6,
++							"gold": 3000
++						},
++						"minDay": 196
++					}]
+ 			},
+ 			"medusaStore" : {
+ 				"index" : 4,
+@@ -445,7 +705,69 @@
+ 							"gold" : 5000
+ 						}
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 10,
++								"type": "medusa"
++							},
++							{
++								"amount": 10,
++								"type": "medusa"
++							},
++							{
++								"amount": 10,
++								"type": "medusa",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 10,
++								"type": "medusa"
++							},
++							{
++								"amount": 10,
++								"type": "medusa"
++							}
++						],
++						"resources": {
++							"sulfur": 10,
++							"gold": 5000
++						},
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 10,
++								"type": "medusa"
++							},
++							{
++								"amount": 10,
++								"type": "medusa"
++							},
++							{
++								"amount": 10,
++								"type": "medusa",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 10,
++								"type": "medusa"
++							},
++							{
++								"amount": 10,
++								"type": "medusa"
++							}
++						],
++						"resources": {
++							"sulfur": 10,
++							"gold": 5000
++						},
++						"minDay": 196
++					}]
+ 			},
+ 			"nagaBank" : {
+ 				"index" : 5,
+@@ -532,7 +854,69 @@
+ 							"gold" : 12000
+ 						}
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 6,
++								"type": "naga"
++							},
++							{
++								"amount": 6,
++								"type": "naga"
++							},
++							{
++								"amount": 6,
++								"type": "naga",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 6,
++								"type": "naga"
++							},
++							{
++								"amount": 6,
++								"type": "naga"
++							}
++						],
++						"resources": {
++							"gems": 24,
++							"gold": 12000
++						},
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 6,
++								"type": "naga"
++							},
++							{
++								"amount": 6,
++								"type": "naga"
++							},
++							{
++								"amount": 6,
++								"type": "naga",
++								"upgradeChance": 50
++							},
++							{
++								"amount": 6,
++								"type": "naga"
++							},
++							{
++								"amount": 6,
++								"type": "naga"
++							}
++						],
++						"resources": {
++							"gems": 24,
++							"gold": 12000
++						},
++						"minDay": 196
++					}]
+ 			},
+ 			"dragonFlyHive" : {
+ 				"index" : 6,
+@@ -603,7 +987,71 @@
+ 						],
+ 						"creatures" : [ { "amount" : 12, "type" : "wyvern" } ]
+ 					}
+-				]
++				,
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							}
++						],
++						"creatures": [
++							{
++								"amount": 12,
++								"type": "wyvern"
++							}
++						],
++						"minDay": 84
++					},
++					{
++						"message": 34,
++						"guards": [
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							},
++							{
++								"amount": 18,
++								"type": "fireDragonFly"
++							}
++						],
++						"creatures": [
++							{
++								"amount": 12,
++								"type": "wyvern"
++							}
++						],
++						"minDay": 196
++					}]
+ 			}
+ 		}
+ 	},
+diff --git a/lib/GameSettings.cpp b/lib/GameSettings.cpp
+index 58eff6f..098b34f 100644
+--- a/lib/GameSettings.cpp
++++ b/lib/GameSettings.cpp
+@@ -81,6 +81,7 @@ const std::vector<GameSettings::SettingOption> GameSettings::settingProperties =
+ 		{EGameSettings::GENERAL_DAYS_PER_WEEK,                            "general",   "daysPerWeek"                          },
+ 		{EGameSettings::GENERAL_WEEKS_PER_MONTH,                          "general",   "weeksPerMonth"                        },
+ 		{EGameSettings::HEROES_BACKPACK_CAP,                              "heroes",    "backpackSize"                         },
++		{EGameSettings::HEROES_EXPERIENCE_GROWTH_PERCENT,                 "heroes",    "experienceGrowthPercent"              },
+ 		{EGameSettings::HEROES_BASE_SCOUNTING_RANGE,                      "heroes",    "baseScoutingRange"                    },
+ 		{EGameSettings::HEROES_MINIMAL_PRIMARY_SKILLS,                    "heroes",    "minimalPrimarySkills"                 },
+ 		{EGameSettings::HEROES_PER_PLAYER_ON_MAP_CAP,                     "heroes",    "perPlayerOnMapCap"                    },
+diff --git a/lib/IGameSettings.h b/lib/IGameSettings.h
+index a5d2568..ba0fe74 100644
+--- a/lib/IGameSettings.h
++++ b/lib/IGameSettings.h
+@@ -54,6 +54,7 @@ enum class EGameSettings
+ 	GENERAL_DAYS_PER_WEEK,
+ 	GENERAL_WEEKS_PER_MONTH,
+ 	HEROES_BACKPACK_CAP,
++	HEROES_EXPERIENCE_GROWTH_PERCENT,
+ 	HEROES_BASE_SCOUNTING_RANGE,
+ 	HEROES_MINIMAL_PRIMARY_SKILLS,
+ 	HEROES_PER_PLAYER_ON_MAP_CAP,
+diff --git a/lib/entities/hero/CHeroHandler.cpp b/lib/entities/hero/CHeroHandler.cpp
+index 3e85444..e2d61c4 100644
+--- a/lib/entities/hero/CHeroHandler.cpp
++++ b/lib/entities/hero/CHeroHandler.cpp
+@@ -291,19 +291,30 @@ void CHeroHandler::loadExperience()
+ 	expPerLevel.push_back(28784);
+ 	expPerLevel.push_back(34140);
+ 
++	// Percentage increase of the experience gap between consecutive levels.
++	// Defaults to 20%, preserving the original VCMI progression.
++	const auto growthPercent = std::max<int64_t>(0,
++		LIBRARY->engineSettings()->getInteger(EGameSettings::HEROES_EXPERIENCE_GROWTH_PERCENT));
++
+ 	for (;;)
+ 	{
+ 		auto i = expPerLevel.size() - 1;
+ 		auto currExp = expPerLevel[i];
+ 		auto prevExp = expPerLevel[i-1];
+ 		auto prevDiff = currExp - prevExp;
+-		auto nextDiff = prevDiff + prevDiff / 5;
+ 		auto maxExp = std::numeric_limits<decltype(currExp)>::max();
+ 
+-		if (currExp > maxExp - nextDiff)
++		// Use a wider floating-point intermediate to avoid overflowing while
++		// applying user-configured percentages. Conversion truncates the
++		// fractional part, matching the original integer arithmetic.
++		const long double nextDiffValue = static_cast<long double>(prevDiff)
++			+ static_cast<long double>(prevDiff) * static_cast<long double>(growthPercent) / 100.0L;
++
++		if (nextDiffValue > static_cast<long double>(maxExp - currExp))
+ 			break; // overflow point reached
+ 
+-		expPerLevel.push_back (currExp + nextDiff);
++		const auto nextDiff = static_cast<decltype(currExp)>(nextDiffValue);
++		expPerLevel.push_back(currExp + nextDiff);
+ 	}
+ }
+ 
+diff --git a/lib/mapObjects/CRewardableObject.cpp b/lib/mapObjects/CRewardableObject.cpp
+index 8575224..0573539 100644
+--- a/lib/mapObjects/CRewardableObject.cpp
++++ b/lib/mapObjects/CRewardableObject.cpp
+@@ -365,6 +365,17 @@ void CRewardableObject::setPropertyDer(ObjProperty what, ObjPropertyID identifie
+ 
+ void CRewardableObject::newTurn(IGameEventCallback & gameEvents, IGameRandomizer & gameRandomizer) const
+ {
++	const int currentDay = cb->getDate(Date::DAY);
++	if (Rewardable::hasDayLimitedRewards(configuration.info) && !onceVisitableObjectCleared)
++	{
++		const bool dayBoundary = std::any_of(configuration.info.begin(), configuration.info.end(), [currentDay](const Rewardable::VisitInfo & visit)
++		{
++			return visit.minDay == currentDay;
++		});
++		if (dayBoundary)
++			gameEvents.setRewardableObjectConfiguration(id, configuration);
++	}
++
+ 	if (configuration.resetParameters.period != 0 && cb->getDate(Date::DAY) > 1 && ((cb->getDate(Date::DAY)-1) % configuration.resetParameters.period) == 0)
+ 	{
+ 		if (configuration.resetParameters.rewards)
+@@ -406,8 +417,12 @@ void CRewardableObject::initializeGuards()
+ 	for (auto & visitInfo : configuration.info)
+ 		visitInfo.message.replaceRawString(getObjectName());
+ 
++	const int currentDay = cb->getDate(Date::DAY);
+ 	for (auto const & visitInfo : configuration.info)
+ 	{
++		if (!Rewardable::isVisitInfoActive(configuration.info, visitInfo, currentDay))
++			continue;
++
+ 		for (auto const & guard : visitInfo.reward.guards)
+ 		{
+ 			auto slotID = getFreeSlot();
+diff --git a/lib/rewardable/Configuration.cpp b/lib/rewardable/Configuration.cpp
+index c097ec7..2b5bab2 100644
+--- a/lib/rewardable/Configuration.cpp
++++ b/lib/rewardable/Configuration.cpp
+@@ -71,6 +71,8 @@ void Rewardable::VisitInfo::serializeJson(JsonSerializeFormat & handler)
+ 	handler.serializeStruct("reward", reward);
+ 	handler.serializeStruct("message", message);
+ 	handler.serializeInt("visitType", visitType);
++	handler.serializeInt("minDay", minDay, 0);
++	handler.serializeInt("maxDay", maxDay, 0);
+ }
+ 
+ void Rewardable::Variables::serializeJson(JsonSerializeFormat & handler)
+diff --git a/lib/rewardable/Configuration.h b/lib/rewardable/Configuration.h
+index 59d0653..c52e668 100644
+--- a/lib/rewardable/Configuration.h
++++ b/lib/rewardable/Configuration.h
+@@ -17,6 +17,9 @@
+ #include "../networkPacks/EInfoWindowMode.h"
+ #include "../texts/MetaString.h"
+ 
++#include <algorithm>
++#include <limits>
++
+ VCMI_LIB_NAMESPACE_BEGIN
+ 
+ namespace Rewardable
+@@ -96,6 +99,10 @@ struct DLL_LINKAGE VisitInfo
+ 	/// Event to which this reward is assigned
+ 	EEventType visitType;
+ 
++	/// Inclusive day range; zero means no explicit bound.
++	int minDay = 0;
++	int maxDay = 0;
++
+ 	void serializeJson(JsonSerializeFormat & handler);
+ 
+ 	template <typename Handler> void serialize(Handler &h)
+@@ -105,9 +112,37 @@ struct DLL_LINKAGE VisitInfo
+ 		h & message;
+ 		h & description;
+ 		h & visitType;
++		if (h.hasFeature(Handler::Version::REWARDABLE_DAY_LIMITS))
++		{
++			h & minDay;
++			h & maxDay;
++		}
++		else
++		{
++			minDay = 0;
++			maxDay = 0;
++		}
+ 	}
+ };
+ 
++inline bool hasDayLimitedRewards(const std::vector<VisitInfo> & info)
++{
++	return std::any_of(info.begin(), info.end(), [](const VisitInfo & visit) { return visit.minDay > 0 || visit.maxDay > 0; });
++}
++
++inline bool isVisitInfoActive(const std::vector<VisitInfo> & info, const VisitInfo & visit, int day)
++{
++	if (visit.minDay > 0 || visit.maxDay > 0)
++		return (visit.minDay == 0 || day >= visit.minDay) && (visit.maxDay == 0 || day <= visit.maxDay);
++
++	int firstLimitedDay = std::numeric_limits<int>::max();
++	for (const auto & candidate : info)
++		if (candidate.minDay > 0)
++			firstLimitedDay = std::min(firstLimitedDay, candidate.minDay);
++
++	return day < firstLimitedDay;
++}
++
+ struct DLL_LINKAGE Variables
+ {
+ 	/// List of variables used by this object in their current values
+diff --git a/lib/rewardable/Info.cpp b/lib/rewardable/Info.cpp
+index 8a69f5f..311dd08 100644
+--- a/lib/rewardable/Info.cpp
++++ b/lib/rewardable/Info.cpp
+@@ -380,10 +380,15 @@ void Rewardable::Info::configureRewards(
+ 	for(size_t i = 0; i < source.Vector().size(); ++i)
+ 	{
+ 		const JsonNode & reward = source.Vector().at(i);
++		const bool dayLimited = !reward["minDay"].isNull() || !reward["maxDay"].isNull();
+ 
+ 		auto diceValue = object.getPresetVariable("dice", "map");
+ 
+-		if (!diceValue.isNull())
++		if (dayLimited)
++		{
++			// Day-limited entries are selected as complete variants, not by map/random dice.
++		}
++		else if (!diceValue.isNull())
+ 		{
+ 			if (!reward["mapDice"].isNull() && reward["mapDice"] != diceValue)
+ 				continue;
+@@ -423,6 +428,8 @@ void Rewardable::Info::configureRewards(
+ 		configureReward(object, gameRandomizer, cb, info.reward, reward);
+ 
+ 		info.visitType = event;
++		if (!reward["minDay"].isNull()) info.minDay = reward["minDay"].Integer();
++		if (!reward["maxDay"].isNull()) info.maxDay = reward["maxDay"].Integer();
+ 		info.message = loadMessage(reward["message"], TextIdentifier(objectTextID, modeName, i));
+ 		info.description = loadMessage(reward["description"], TextIdentifier(objectTextID, "description", modeName, i), EMetaText::GENERAL_TXT);
+ 
+diff --git a/lib/rewardable/Interface.cpp b/lib/rewardable/Interface.cpp
+index 38f231a..e8b5653 100644
+--- a/lib/rewardable/Interface.cpp
++++ b/lib/rewardable/Interface.cpp
+@@ -38,7 +38,8 @@ std::vector<ui32> Rewardable::Interface::getAvailableRewards(const CGHeroInstanc
+ 	{
+ 		const Rewardable::VisitInfo & visit = configuration.info[i];
+ 
+-		if(event == visit.visitType && (!hero || visit.limiter.heroAllowed(hero)))
++		const int currentDay = getObject()->cb->getDate(Date::DAY);
++		if(isVisitInfoActive(configuration.info, visit, currentDay) && event == visit.visitType && (!hero || visit.limiter.heroAllowed(hero)))
+ 			ret.push_back(static_cast<ui32>(i));
+ 	}
+ 	return ret;
+diff --git a/lib/serializer/ESerializationVersion.h b/lib/serializer/ESerializationVersion.h
+index e2ea120..c6bbb42 100644
+--- a/lib/serializer/ESerializationVersion.h
++++ b/lib/serializer/ESerializationVersion.h
+@@ -63,10 +63,11 @@ enum class ESerializationVersion : int32_t
+ 	REWARDABLE_EXTENSIONS_2, // movement points limiter for rewardables
+ 	BONUS_TRIGGER, // bonus that allows triggered effects in combat
+ 	CUSTOM_GARRISON_TITLE, // GarrisonDialog pack now has custom title parameter
++	REWARDABLE_DAY_LIMITS, // day-based rewardable variants
+ 
+ 	RELEASE_170 = HOTA_MAP_STACK_COUNT,
+ 	RELEASE_174 = CUSTOM_GARRISON_TITLE,
+-	CURRENT = CUSTOM_GARRISON_TITLE,
++	CURRENT = REWARDABLE_DAY_LIMITS,
+ };
+ 
+ static_assert(ESerializationVersion::MINIMAL <= ESerializationVersion::CURRENT, "Invalid serialization version definition!");
