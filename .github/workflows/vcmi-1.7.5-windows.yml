@@ -1,0 +1,150 @@
+name: VCMI 1.7.5 - Windows x64 custom build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/vcmi-1.7.5-windows.yml"
+      - "vcmi-1.7.5-combined.patch"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows-x64:
+    name: Build patched VCMI 1.7.5 (Windows x64)
+    runs-on: windows-2025-vs2026
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      # This repository contains only the workflow and the custom patch.
+      - name: Checkout custom build configuration
+        uses: actions/checkout@v6
+        with:
+          path: custom-config
+
+      # Download the exact upstream VCMI source revision used to validate the patch.
+      # Submodules are checked out recursively at the revisions recorded by VCMI.
+      - name: Checkout upstream VCMI 1.7.5 source
+        uses: actions/checkout@v6
+        with:
+          repository: vcmi/vcmi
+          ref: 6901839ae9760dfcd1d5ff2c4aa4ef6968fee752
+          path: vcmi-source
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Verify source revision and apply combined patch
+        working-directory: vcmi-source
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          expected="6901839ae9760dfcd1d5ff2c4aa4ef6968fee752"
+          test "$actual" = "$expected"
+          patch_file="${GITHUB_WORKSPACE}/custom-config/vcmi-1.7.5-combined.patch"
+          test -f "$patch_file"
+          git apply --check "$patch_file"
+          git apply "$patch_file"
+          git diff --check
+          echo "Combined custom patch applied to VCMI ${actual}."
+
+      - name: Install Conan and prebuilt dependencies
+        working-directory: vcmi-source
+        run: |
+          set -euo pipefail
+          pipx install conan
+          source CI/install_conan_dependencies.sh dependencies-windows-x64
+
+      - name: Setup MSVC Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+          toolset: "14.29"
+
+      - name: Setup sccache
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          variant: sccache
+          key: windows-x64-${{ github.ref_name }}
+          restore-keys: |
+            windows-x64-${{ github.ref_name }}
+            windows-x64-
+          max-size: "5G"
+
+      - name: Install Conan profile
+        working-directory: vcmi-source
+        run: |
+          set -euo pipefail
+          conan profile detect
+          outFolder=conan-generated
+          conan install . \
+            --output-folder="$outFolder" \
+            --build=never \
+            --profile=dependencies/conan_profiles/msvc-x64 \
+            --conf="tools.cmake.cmaketoolchain:generator=Ninja" \
+            -s "&:build_type=RelWithDebInfo" \
+            -c tools.env.virtualenv:powershell=pwsh \
+            -o "&:target_pre_windows10=True" \
+            --conf="tools.microsoft.msbuild:vs_version=18"
+          echo "CONANRUN_PWSH_SCRIPT=${GITHUB_WORKSPACE}/vcmi-source/${outFolder}/conanrun.ps1" >> "$GITHUB_ENV"
+
+      - name: Set package metadata
+        working-directory: vcmi-source
+        run: |
+          set -euo pipefail
+          source CI/get_package_name.sh
+          VCMI_PACKAGE_FILE_NAME+="-x64"
+          {
+            echo "VCMI_PACKAGE_FILE_NAME=$VCMI_PACKAGE_FILE_NAME"
+            echo "VCMI_PACKAGE_BUILD=$VCMI_PACKAGE_BUILD"
+            echo "VCMI_PACKAGE_NAME_SUFFIX=$VCMI_PACKAGE_NAME_SUFFIX"
+            echo "VCMI_PACKAGE_GOLDMASTER=$VCMI_PACKAGE_GOLDMASTER"
+          } >> "$GITHUB_ENV"
+        env:
+          PULL_REQUEST: ""
+
+      - name: Configure CMake
+        working-directory: vcmi-source
+        shell: pwsh
+        run: |
+          & $env:CONANRUN_PWSH_SCRIPT
+          cmake --preset windows-msvc-ninja-release
+
+      - name: Build VCMI
+        working-directory: vcmi-source
+        shell: pwsh
+        run: |
+          & $env:CONANRUN_PWSH_SCRIPT
+          cmake --build --preset windows-msvc-ninja-release
+
+      - name: Create Windows package
+        working-directory: vcmi-source
+        shell: pwsh
+        run: |
+          & $env:CONANRUN_PWSH_SCRIPT
+          Set-Location "${{ github.workspace }}/vcmi-source/out/build/windows-msvc-ninja-release"
+          cpack -C RelWithDebInfo
+
+      - name: Upload Windows x64 package
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.VCMI_PACKAGE_FILE_NAME }}-windows-x64
+          path: ${{ github.workspace }}/vcmi-source/out/build/windows-msvc-ninja-release/${{ env.VCMI_PACKAGE_FILE_NAME }}.zip
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Upload MSVC debug symbols
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: vcmi-windows-x64-debug-symbols
+          path: ${{ github.workspace }}/vcmi-source/**/*.pdb
+          if-no-files-found: ignore
+          compression-level: 0
